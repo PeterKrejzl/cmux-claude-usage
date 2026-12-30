@@ -6,7 +6,7 @@ export type Tone = "normal" | "warning" | "danger"
 export type UsageRow = { id: string; label: string; fraction: number; percent: string; reset: string; tone: Tone }
 
 /** The release this is, for the tooltip. A test keeps it equal to the manifest. */
-export const VERSION = "1.0.3"
+export const VERSION = "1.0.4"
 
 const MINUTE = 60_000
 const HOUR = 60 * MINUTE

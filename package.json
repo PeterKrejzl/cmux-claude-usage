@@ -1,6 +1,6 @@
 {
   "name": "cmux-claude-usage",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "description": "Claude plan limits in the cmux sidebar.",
   "license": "MIT",

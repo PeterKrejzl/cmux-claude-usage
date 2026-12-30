@@ -2,34 +2,25 @@
   "cmux.section/1": {
     "ops": [
       {
-        "id": "n159",
+        "id": "n171",
         "op": "create",
         "props": {
-          "help": "Updated <1m ago · v1.0.3",
+          "help": "Updated <1m ago · v1.0.4",
           "opacity": 1,
           "spacing": 4
         },
         "type": "VStack"
       },
       {
-        "id": "n160",
+        "id": "n172",
         "op": "create",
-        "props": {},
-        "type": "Group"
+        "props": {
+          "onTap": true
+        },
+        "type": "Button"
       },
       {
-        "children": [],
-        "id": "n160",
-        "op": "children"
-      },
-      {
-        "id": "n161",
-        "op": "create",
-        "props": {},
-        "type": "ForEach"
-      },
-      {
-        "id": "n162",
+        "id": "n173",
         "op": "create",
         "props": {
           "spacing": 6
@@ -37,7 +28,82 @@
         "type": "HStack"
       },
       {
-        "id": "n163",
+        "id": "n174",
+        "op": "create",
+        "props": {
+          "color": "secondary",
+          "font": "caption",
+          "lineLimit": 1,
+          "text": "Claude usage"
+        },
+        "type": "Text"
+      },
+      {
+        "id": "n175",
+        "op": "create",
+        "props": {},
+        "type": "Spacer"
+      },
+      {
+        "id": "n176",
+        "op": "create",
+        "props": {},
+        "type": "ForEach"
+      },
+      {
+        "id": "n177",
+        "op": "create",
+        "props": {
+          "color": "secondary",
+          "font": "caption",
+          "symbol": "chevron.down"
+        },
+        "type": "Icon"
+      },
+      {
+        "children": [
+          "n174",
+          "n175",
+          "n176",
+          "n177"
+        ],
+        "id": "n173",
+        "op": "children"
+      },
+      {
+        "children": [
+          "n173"
+        ],
+        "id": "n172",
+        "op": "children"
+      },
+      {
+        "id": "n178",
+        "op": "create",
+        "props": {},
+        "type": "Group"
+      },
+      {
+        "children": [],
+        "id": "n178",
+        "op": "children"
+      },
+      {
+        "id": "n179",
+        "op": "create",
+        "props": {},
+        "type": "ForEach"
+      },
+      {
+        "id": "n180",
+        "op": "create",
+        "props": {
+          "spacing": 6
+        },
+        "type": "HStack"
+      },
+      {
+        "id": "n181",
         "op": "create",
         "props": {
           "font": "caption",
@@ -52,7 +118,7 @@
         "type": "Text"
       },
       {
-        "id": "n164",
+        "id": "n182",
         "op": "create",
         "props": {
           "cornerRadius": 2,
@@ -61,208 +127,10 @@
         "type": "HStack"
       },
       {
-        "id": "n165",
-        "op": "create",
-        "props": {
-          "fill": "secondary",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n166",
-        "op": "create",
-        "props": {
-          "fill": "secondary",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n167",
-        "op": "create",
-        "props": {
-          "fill": "secondary",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n168",
-        "op": "create",
-        "props": {
-          "fill": "secondary",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n169",
-        "op": "create",
-        "props": {
-          "fill": "secondary",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n170",
-        "op": "create",
-        "props": {
-          "fill": "secondary",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n171",
-        "op": "create",
-        "props": {
-          "fill": "secondary",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n172",
-        "op": "create",
-        "props": {
-          "fill": "secondary",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n173",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n174",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n175",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n176",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n177",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n178",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n179",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n180",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n181",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n182",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
         "id": "n183",
         "op": "create",
         "props": {
-          "fill": "separator",
+          "fill": "secondary",
           "frame": {
             "height": 4
           }
@@ -271,6 +139,204 @@
       },
       {
         "id": "n184",
+        "op": "create",
+        "props": {
+          "fill": "secondary",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n185",
+        "op": "create",
+        "props": {
+          "fill": "secondary",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n186",
+        "op": "create",
+        "props": {
+          "fill": "secondary",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n187",
+        "op": "create",
+        "props": {
+          "fill": "secondary",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n188",
+        "op": "create",
+        "props": {
+          "fill": "secondary",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n189",
+        "op": "create",
+        "props": {
+          "fill": "secondary",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n190",
+        "op": "create",
+        "props": {
+          "fill": "secondary",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n191",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n192",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n193",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n194",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n195",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n196",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n197",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n198",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n199",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n200",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n201",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n202",
         "op": "create",
         "props": {
           "fill": "separator",
@@ -282,32 +348,32 @@
       },
       {
         "children": [
-          "n165",
-          "n166",
-          "n167",
-          "n168",
-          "n169",
-          "n170",
-          "n171",
-          "n172",
-          "n173",
-          "n174",
-          "n175",
-          "n176",
-          "n177",
-          "n178",
-          "n179",
-          "n180",
-          "n181",
-          "n182",
           "n183",
-          "n184"
+          "n184",
+          "n185",
+          "n186",
+          "n187",
+          "n188",
+          "n189",
+          "n190",
+          "n191",
+          "n192",
+          "n193",
+          "n194",
+          "n195",
+          "n196",
+          "n197",
+          "n198",
+          "n199",
+          "n200",
+          "n201",
+          "n202"
         ],
-        "id": "n164",
+        "id": "n182",
         "op": "children"
       },
       {
-        "id": "n185",
+        "id": "n203",
         "op": "create",
         "props": {
           "color": "secondary",
@@ -321,7 +387,7 @@
         "type": "Text"
       },
       {
-        "id": "n186",
+        "id": "n204",
         "op": "create",
         "props": {
           "color": "secondary",
@@ -336,16 +402,16 @@
       },
       {
         "children": [
-          "n163",
-          "n164",
-          "n185",
-          "n186"
+          "n181",
+          "n182",
+          "n203",
+          "n204"
         ],
-        "id": "n162",
+        "id": "n180",
         "op": "children"
       },
       {
-        "id": "n187",
+        "id": "n205",
         "op": "create",
         "props": {
           "spacing": 6
@@ -353,7 +419,7 @@
         "type": "HStack"
       },
       {
-        "id": "n188",
+        "id": "n206",
         "op": "create",
         "props": {
           "font": "caption",
@@ -368,7 +434,7 @@
         "type": "Text"
       },
       {
-        "id": "n189",
+        "id": "n207",
         "op": "create",
         "props": {
           "cornerRadius": 2,
@@ -377,208 +443,10 @@
         "type": "HStack"
       },
       {
-        "id": "n190",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n191",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n192",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n193",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n194",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n195",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n196",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n197",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n198",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n199",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n200",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n201",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n202",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n203",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n204",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n205",
-        "op": "create",
-        "props": {
-          "fill": "warning",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n206",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n207",
-        "op": "create",
-        "props": {
-          "fill": "separator",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
         "id": "n208",
         "op": "create",
         "props": {
-          "fill": "separator",
+          "fill": "warning",
           "frame": {
             "height": 4
           }
@@ -587,6 +455,204 @@
       },
       {
         "id": "n209",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n210",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n211",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n212",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n213",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n214",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n215",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n216",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n217",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n218",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n219",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n220",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n221",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n222",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n223",
+        "op": "create",
+        "props": {
+          "fill": "warning",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n224",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n225",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n226",
+        "op": "create",
+        "props": {
+          "fill": "separator",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n227",
         "op": "create",
         "props": {
           "fill": "separator",
@@ -598,32 +664,32 @@
       },
       {
         "children": [
-          "n190",
-          "n191",
-          "n192",
-          "n193",
-          "n194",
-          "n195",
-          "n196",
-          "n197",
-          "n198",
-          "n199",
-          "n200",
-          "n201",
-          "n202",
-          "n203",
-          "n204",
-          "n205",
-          "n206",
-          "n207",
           "n208",
-          "n209"
+          "n209",
+          "n210",
+          "n211",
+          "n212",
+          "n213",
+          "n214",
+          "n215",
+          "n216",
+          "n217",
+          "n218",
+          "n219",
+          "n220",
+          "n221",
+          "n222",
+          "n223",
+          "n224",
+          "n225",
+          "n226",
+          "n227"
         ],
-        "id": "n189",
+        "id": "n207",
         "op": "children"
       },
       {
-        "id": "n210",
+        "id": "n228",
         "op": "create",
         "props": {
           "color": "warning",
@@ -637,7 +703,7 @@
         "type": "Text"
       },
       {
-        "id": "n211",
+        "id": "n229",
         "op": "create",
         "props": {
           "color": "secondary",
@@ -646,22 +712,22 @@
             "alignment": "trailing",
             "width": 26
           },
-          "text": "3d"
+          "text": "4d"
         },
         "type": "Text"
       },
       {
         "children": [
-          "n188",
-          "n189",
-          "n210",
-          "n211"
+          "n206",
+          "n207",
+          "n228",
+          "n229"
         ],
-        "id": "n187",
+        "id": "n205",
         "op": "children"
       },
       {
-        "id": "n212",
+        "id": "n230",
         "op": "create",
         "props": {
           "spacing": 6
@@ -669,7 +735,7 @@
         "type": "HStack"
       },
       {
-        "id": "n213",
+        "id": "n231",
         "op": "create",
         "props": {
           "font": "caption",
@@ -684,211 +750,13 @@
         "type": "Text"
       },
       {
-        "id": "n214",
+        "id": "n232",
         "op": "create",
         "props": {
           "cornerRadius": 2,
           "spacing": 0
         },
         "type": "HStack"
-      },
-      {
-        "id": "n215",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n216",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n217",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n218",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n219",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n220",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n221",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n222",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n223",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n224",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n225",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n226",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n227",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n228",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n229",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n230",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n231",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
-      },
-      {
-        "id": "n232",
-        "op": "create",
-        "props": {
-          "fill": "danger",
-          "frame": {
-            "height": 4
-          }
-        },
-        "type": "Rectangle"
       },
       {
         "id": "n233",
@@ -905,6 +773,204 @@
         "id": "n234",
         "op": "create",
         "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n235",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n236",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n237",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n238",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n239",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n240",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n241",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n242",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n243",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n244",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n245",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n246",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n247",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n248",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n249",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n250",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n251",
+        "op": "create",
+        "props": {
+          "fill": "danger",
+          "frame": {
+            "height": 4
+          }
+        },
+        "type": "Rectangle"
+      },
+      {
+        "id": "n252",
+        "op": "create",
+        "props": {
           "fill": "separator",
           "frame": {
             "height": 4
@@ -914,32 +980,32 @@
       },
       {
         "children": [
-          "n215",
-          "n216",
-          "n217",
-          "n218",
-          "n219",
-          "n220",
-          "n221",
-          "n222",
-          "n223",
-          "n224",
-          "n225",
-          "n226",
-          "n227",
-          "n228",
-          "n229",
-          "n230",
-          "n231",
-          "n232",
           "n233",
-          "n234"
+          "n234",
+          "n235",
+          "n236",
+          "n237",
+          "n238",
+          "n239",
+          "n240",
+          "n241",
+          "n242",
+          "n243",
+          "n244",
+          "n245",
+          "n246",
+          "n247",
+          "n248",
+          "n249",
+          "n250",
+          "n251",
+          "n252"
         ],
-        "id": "n214",
+        "id": "n232",
         "op": "children"
       },
       {
-        "id": "n235",
+        "id": "n253",
         "op": "create",
         "props": {
           "color": "danger",
@@ -953,7 +1019,7 @@
         "type": "Text"
       },
       {
-        "id": "n236",
+        "id": "n254",
         "op": "create",
         "props": {
           "color": "secondary",
@@ -962,39 +1028,40 @@
             "alignment": "trailing",
             "width": 26
           },
-          "text": "3d"
+          "text": "4d"
         },
         "type": "Text"
       },
       {
         "children": [
-          "n213",
-          "n214",
-          "n235",
-          "n236"
+          "n231",
+          "n232",
+          "n253",
+          "n254"
         ],
-        "id": "n212",
+        "id": "n230",
         "op": "children"
       },
       {
         "children": [
-          "n162",
-          "n187",
-          "n212"
+          "n180",
+          "n205",
+          "n230"
         ],
-        "id": "n161",
+        "id": "n179",
         "op": "children"
       },
       {
         "children": [
-          "n160",
-          "n161"
+          "n172",
+          "n178",
+          "n179"
         ],
-        "id": "n159",
+        "id": "n171",
         "op": "children"
       },
       {
-        "id": "n159",
+        "id": "n171",
         "op": "root"
       }
     ]

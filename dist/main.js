@@ -53,7 +53,7 @@
   function command(run) {
     return run;
   }
-  var VERSION = "1.0.3";
+  var VERSION = "1.0.4";
   var MINUTE = 60000;
   var HOUR = 60 * MINUTE;
   var STALE_AFTER = 20 * MINUTE;
