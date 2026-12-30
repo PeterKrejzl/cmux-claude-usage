@@ -57,28 +57,37 @@
   var HOUR = 60 * MINUTE;
   var STALE_AFTER = 20 * MINUTE;
   var MAX_WINDOWS = 6;
+  var MAX_PERCENT = 1000;
+  var MAX_RESET_AHEAD = 60 * 24 * HOUR;
+  var HIDDEN = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/;
   var isNumber = (value) => typeof value === "number" && Number.isFinite(value);
   var isText = (value) => typeof value === "string" && value.length > 0 && value.length <= 60;
-  function checkReading(value) {
+  function checkReading(value, now) {
     const { updatedAt, windows } = value ?? {};
     if (!isNumber(updatedAt) || updatedAt <= 0)
       throw new Error("updatedAt must be a time in milliseconds");
+    if (updatedAt > now + MINUTE)
+      throw new Error("updatedAt is in the future");
     if (!Array.isArray(windows) || windows.length === 0 || windows.length > MAX_WINDOWS)
       throw new Error(`windows must hold 1 to ${MAX_WINDOWS} limits`);
     const checked = windows.map((w) => {
       if (!w || !isText(w.id) || !isText(w.label))
         throw new Error("each limit needs an id and a label");
-      if (!isNumber(w.usedPercent) || w.usedPercent < 0)
-        throw new Error("usedPercent must be 0 or more");
-      if (w.resetsAt !== null && !isNumber(w.resetsAt))
-        throw new Error("resetsAt must be a time or null");
+      if (!/^[a-z0-9-]+$/.test(w.id))
+        throw new Error("an id holds only a-z, 0-9 and -");
+      if (HIDDEN.test(w.label))
+        throw new Error("a label cannot hold hidden characters");
+      if (!isNumber(w.usedPercent) || w.usedPercent < 0 || w.usedPercent > MAX_PERCENT)
+        throw new Error(`usedPercent must be 0 to ${MAX_PERCENT}`);
+      if (w.resetsAt !== null && (!isNumber(w.resetsAt) || w.resetsAt <= 0 || w.resetsAt > updatedAt + MAX_RESET_AHEAD))
+        throw new Error("resetsAt must be null or a time at most 60 days ahead");
       return { id: w.id, label: w.label, usedPercent: w.usedPercent, resetsAt: w.resetsAt };
     });
     if (new Set(checked.map((w) => w.id)).size !== checked.length)
       throw new Error("limit ids must differ");
     return { updatedAt, windows: checked };
   }
-  var parseReading = (json) => checkReading(JSON.parse(json));
+  var parseReading = (json, now) => checkReading(JSON.parse(json), now);
   function shortTime(ms) {
     if (ms < MINUTE)
       return "<1m";
@@ -117,7 +126,7 @@
   var [now, setNow] = signal(Date.now());
   cmux.storage.get(KEY).then((saved) => {
     if (saved && !reading())
-      setReading(checkReading(saved));
+      setReading(checkReading(saved, Date.now()));
   }).catch((error) => cmux.log("no saved reading", String(error)));
   var color = (row) => row.tone === "normal" ? "secondary" : row.tone;
   var bar = (row) => HStack({ spacing: 0 }, Array.from({ length: SEGMENTS }, (_, i) => Rectangle().fill(() => i < filledSegments(row().fraction) ? color(row()) : "separator").frame({ height: 4 }))).cornerRadius(2);
@@ -144,7 +153,7 @@
     });
   });
   var set = command(async (args) => {
-    const next = parseReading(args.reading);
+    const next = parseReading(args.reading, Date.now());
     setNow(Date.now());
     setReading(next);
     await cmux.storage.set(KEY, next);

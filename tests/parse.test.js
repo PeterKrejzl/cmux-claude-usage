@@ -44,3 +44,15 @@ test("decimals and long model names", () => {
   const [w] = parseUsage("Current week (Some Very Long Model Name): 12.5% used", NOW).windows
   assert.equal(w.usedPercent, 12.5); assert.equal(w.label, "Some Very Long Model Name"); assert.equal(w.id, "week-some-very-long-model-name")
 })
+test("limit lines outside the limits block are ignored", () =>
+  assert.deepEqual(parseUsage(fixture("spoofed.txt"), NOW), parseUsage(fixture("team.txt"), NOW)))
+test("blank lines between limits are fine", () =>
+  assert.equal(parseUsage("Current session: 1% used\n\n  \nCurrent week (all models): 2% used", NOW).windows.length, 2))
+test("the first line for a limit wins", () =>
+  assert.deepEqual(parseUsage("Current session: 1% used\nCurrent session: 2% used", NOW).windows.map((w) => w.usedPercent), [1]))
+test("at most six limits, the most the extension takes", () =>
+  assert.equal(parseUsage(Array.from({ length: 8 }, (_, i) => `Current week (M${i}): 1% used`).join("\n"), NOW).windows.length, 6))
+test("ids and labels stay within the extension's 60 characters", () => {
+  const [w] = parseUsage(`Current week (${"x".repeat(80)}): 1% used`, NOW).windows
+  assert.equal(w.id.length, 60); assert.equal(w.label.length, 60)
+})

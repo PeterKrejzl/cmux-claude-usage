@@ -11,7 +11,7 @@ const [now, setNow] = signal(Date.now())
 cmux.storage
   .get(KEY)
   .then((saved) => {
-    if (saved && !reading()) setReading(checkReading(saved))
+    if (saved && !reading()) setReading(checkReading(saved, Date.now()))
   })
   .catch((error) => cmux.log("no saved reading", String(error)))
 
@@ -58,7 +58,7 @@ export const renderUsage = section(() => {
 
 /** `cmux claude-usage set JSON`. A bad reading is refused and the last good one stays. */
 export const set = command(async (args: { reading: string }) => {
-  const next = parseReading(args.reading)
+  const next = parseReading(args.reading, Date.now())
   setNow(Date.now())
   setReading(next)
   await cmux.storage.set(KEY, next)

@@ -9,27 +9,37 @@ const MINUTE = 60_000
 const HOUR = 60 * MINUTE
 const STALE_AFTER = 20 * MINUTE
 const MAX_WINDOWS = 6
+const MAX_PERCENT = 1000 // a little over 100 is real
+const MAX_RESET_AHEAD = 60 * 24 * HOUR // the longest real limit is a week
+// Control, zero-width and text-direction characters: they could disguise a label.
+const HIDDEN = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/
 
 const isNumber = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value)
 const isText = (value: unknown): value is string => typeof value === "string" && value.length > 0 && value.length <= 60
 
-/** A checked copy holding only the known fields; throws when `value` is not a reading. */
-export function checkReading(value: unknown): Reading {
+/** A checked copy holding only the known fields; throws when `value` is not a believable reading at `now`. */
+export function checkReading(value: unknown, now: number): Reading {
   const { updatedAt, windows } = (value ?? {}) as Partial<Reading>
   if (!isNumber(updatedAt) || updatedAt <= 0) throw new Error("updatedAt must be a time in milliseconds")
+  // A reading dated ahead would never dim. A minute covers rounding.
+  if (updatedAt > now + MINUTE) throw new Error("updatedAt is in the future")
   if (!Array.isArray(windows) || windows.length === 0 || windows.length > MAX_WINDOWS)
     throw new Error(`windows must hold 1 to ${MAX_WINDOWS} limits`)
   const checked = windows.map((w: Partial<UsageWindow> | null) => {
     if (!w || !isText(w.id) || !isText(w.label)) throw new Error("each limit needs an id and a label")
-    if (!isNumber(w.usedPercent) || w.usedPercent < 0) throw new Error("usedPercent must be 0 or more")
-    if (w.resetsAt !== null && !isNumber(w.resetsAt)) throw new Error("resetsAt must be a time or null")
+    if (!/^[a-z0-9-]+$/.test(w.id)) throw new Error("an id holds only a-z, 0-9 and -")
+    if (HIDDEN.test(w.label)) throw new Error("a label cannot hold hidden characters")
+    if (!isNumber(w.usedPercent) || w.usedPercent < 0 || w.usedPercent > MAX_PERCENT)
+      throw new Error(`usedPercent must be 0 to ${MAX_PERCENT}`)
+    if (w.resetsAt !== null && (!isNumber(w.resetsAt) || w.resetsAt <= 0 || w.resetsAt > updatedAt + MAX_RESET_AHEAD))
+      throw new Error("resetsAt must be null or a time at most 60 days ahead")
     return { id: w.id, label: w.label, usedPercent: w.usedPercent, resetsAt: w.resetsAt }
   })
   if (new Set(checked.map((w) => w.id)).size !== checked.length) throw new Error("limit ids must differ")
   return { updatedAt, windows: checked }
 }
 
-export const parseReading = (json: string): Reading => checkReading(JSON.parse(json))
+export const parseReading = (json: string, now: number): Reading => checkReading(JSON.parse(json), now)
 
 /** "<1m", "12m", "3h", "4d": whole units, rounded down. */
 export function shortTime(ms: number): string {

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
+import { badReadings } from "./readings.js"
 import { ageText, checkReading, filledSegments, isStale, parseReading, rows, shortTime } from "../src/model.ts"
 
 const NOW = 1_800_000_000_000
@@ -27,14 +28,14 @@ test("times", () => {
   assert.equal(ageText(one(1), NOW + 6 * MIN), "Updated 6m ago")
 })
 test("unknown fields are dropped", () =>
-  assert.deepEqual(checkReading({ ...one(3), email: "x", windows: [{ ...one(3).windows[0], token: "x" }] }), one(3)))
+  assert.deepEqual(checkReading({ ...one(3), email: "x", windows: [{ ...one(3).windows[0], token: "x" }] }, NOW), one(3)))
 test("bad readings are refused", () => {
+  for (const [name, bad] of Object.entries(badReadings(NOW))) assert.throws(() => parseReading(bad, NOW), undefined, name)
+})
+test("unusual but real readings are kept", () => {
   const w = one(3).windows[0]
-  for (const bad of ["", "nope", "null", "[]", "{}", JSON.stringify({ updatedAt: NOW, windows: [] }), JSON.stringify({ updatedAt: "1", windows: [w] }),
-    JSON.stringify({ updatedAt: NOW, windows: [null] }), JSON.stringify({ updatedAt: NOW, windows: [{ ...w, usedPercent: "3" }] }),
-    JSON.stringify({ updatedAt: NOW, windows: [{ ...w, usedPercent: -1 }] }), JSON.stringify({ updatedAt: NOW, windows: [{ ...w, label: "x".repeat(61) }] }),
-    JSON.stringify({ updatedAt: NOW, windows: [w, w] }), JSON.stringify({ updatedAt: NOW, windows: Array(7).fill(w) })])
-    assert.throws(() => parseReading(bad), bad)
+  for (const good of [{ ...one(3), updatedAt: NOW + MIN }, one(130), one(3, NOW - HOUR), { updatedAt: NOW, windows: [{ ...w, label: "Modèle été" }] }])
+    assert.deepEqual(parseReading(JSON.stringify(good), NOW), good)
 })
 test("bar segments: any use shows, only a full limit fills it", () =>
   assert.deepEqual([0, 0.001, 0.03, 0.5, 0.96, 0.999, 1].map(filledSegments), [0, 1, 1, 10, 19, 19, 20]))

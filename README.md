@@ -17,7 +17,7 @@ You need macOS, cmux 2.0 or later, and Claude Code signed in with a Claude subsc
 
 ```sh
 cmux apps install github.com/PeterKrejzl/cmux-claude-usage
-git clone https://github.com/PeterKrejzl/cmux-claude-usage
+git clone --depth 1 --branch 1.0.0 https://github.com/PeterKrejzl/cmux-claude-usage
 cd cmux-claude-usage && ./setup.sh
 ```
 
@@ -47,6 +47,9 @@ permission is to store the last reading on your Mac, and it makes no network cal
 ~/.local/share/cmux-claude-usage/collect.sh     # says what is wrong
 cmux automation history cmux-claude-usage       # past runs
 ```
+
+Run `setup.sh` from a normal terminal, not from a build or an agent session: cmux keeps that
+terminal's `PATH` for background runs.
 
 The numbers come from text Claude Code prints for people. If an update changes that text, the
 section dims instead of showing wrong numbers; please open an issue with the output of
