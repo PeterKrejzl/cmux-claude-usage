@@ -4,7 +4,7 @@
   "id": "peterkrejzl/cmux-claude-usage",
   "repository": "https://github.com/PeterKrejzl/cmux-claude-usage",
   "name": "Claude usage",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your Claude plan limits in the sidebar, one compact line each: 5-hour, weekly and per model, with the time to reset.",
   "engines": { "cmux": "^2.0" },
   "license": "MIT",
