@@ -124,14 +124,27 @@
     return Math.min(SEGMENTS - 1, Math.max(1, Math.round(fraction * SEGMENTS)));
   }
   var KEY = "reading";
+  var FOLDED = "folded";
   var [reading, setReading] = signal(null);
   var [now, setNow] = signal(Date.now());
+  var [folded, setFolded] = signal(false);
   cmux.storage.get(KEY).then((saved) => {
     if (saved && !reading())
       setReading(checkReading(saved, Date.now()));
   }).catch((error) => cmux.log("no saved reading", String(error)));
+  cmux.storage.get(FOLDED).then((saved) => setFolded(saved === true)).catch((error) => cmux.log("no saved fold", String(error)));
+  var toggle = async () => {
+    setFolded(!folded());
+    await cmux.storage.set(FOLDED, folded());
+  };
   var color = (row) => row.tone === "normal" ? "secondary" : row.tone;
   var bar = (row) => HStack({ spacing: 0 }, Array.from({ length: SEGMENTS }, (_, i) => Rectangle().fill(() => i < filledSegments(row().fraction) ? color(row()) : "separator").frame({ height: 4 }))).cornerRadius(2);
+  var header = (items) => Button(HStack({ spacing: 6 }, [
+    Text("Claude usage").font("caption").secondary().lineLimit(1),
+    Spacer(),
+    ForEach({ items: () => folded() ? items() : [], key: (row) => row.id }, (row) => Text(() => row().percent).font("caption").color(() => color(row())).lineLimit(1)),
+    Icon(() => folded() ? "chevron.right" : "chevron.down").font("caption").secondary()
+  ]), toggle);
   var renderUsage = section(() => {
     cmux.timer.every(30000, () => setNow(Date.now()));
     const current = () => {
@@ -139,8 +152,9 @@
       return r ? rows(r, now()) : [];
     };
     return VStack({ spacing: 4 }, [
+      header(current),
       () => reading() ? null : Text("Run setup.sh to start (see README)").font("caption").secondary(),
-      ForEach({ items: current, key: (row) => row.id }, (row) => HStack({ spacing: 6 }, [
+      ForEach({ items: () => folded() ? [] : current(), key: (row) => row.id }, (row) => HStack({ spacing: 6 }, [
         Text(() => row().label).font("caption").lineLimit(1).truncation("tail").frame({ width: 40, alignment: "leading" }),
         bar(row),
         Text(() => row().percent).font("caption").color(() => color(row())).frame({ width: 32, alignment: "trailing" }),
