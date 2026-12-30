@@ -7,6 +7,8 @@ every 5 minutes; it parses `claude -p "/usage"` and calls `cmux claude-usage set
 - Test: `npm test` (node 24+)
 - Build and load into cmux: `cmux ext dev --once --json`. Needs `bun` on PATH;
   without it, the old `dist/main.js` loads silently.
+- Release: set the version in `cmux-app.json`, `package.json` and the README's clone line (a test
+  compares them), then `cmux ext pack`. Push and release together: the README installs the tag.
 
 ## Keep true
 - Never read, store or pass on credentials. Only limit names, percentages and reset times
