@@ -9,6 +9,7 @@ limit and any per-model weekly limit, with the time left until each resets.
 
 - Amber from 75%, red from 90%.
 - Dimmed when the numbers are more than 20 minutes old. Hover to see their age and the version.
+- Click the header to fold the section to one line that keeps the percentages.
 - A dash after a limit has reset, until the next reading.
 
 ## Install
@@ -28,7 +29,8 @@ themselves, so the script:
 2. makes a cmux automation, `cmux-claude-usage`, that runs every 5 minutes;
 3. turns on cmux's background automation runner, if it is off.
 
-If the section does not show at the bottom of the sidebar, place it at the top:
+The section goes to the bottom of the sidebar. You can place it at the top instead, but there cmux
+2.0.0 waits for the pointer to leave the sidebar before it makes room for a section you open:
 
 ```sh
 cmux apps place 'peterkrejzl/cmux-claude-usage#cmux.section/1' --region top

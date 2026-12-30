@@ -23,5 +23,8 @@ every 5 minutes; it parses `claude -p "/usage"` and calls `cmux claude-usage set
 - `/usage` finds no login unless `USER` is set, and occasionally returns no limits. Hence the retry.
 - `cmux agent accounts --usage` can be stale by 40+ minutes. Don't switch to it.
 - `ProgressView` ignores colour in the sidebar, so the bar is drawn from segments.
+- At the top or middle of the sidebar, cmux 2.0.0 holds the layout while a real pointer is over it, so
+  an opened section overlaps the rows below. Simulated clicks don't show it. Hence `bottom`.
+- Two installed copies (`local/` and GitHub) share the `claude-usage` command and block all readings.
 - `setup.sh` copies the collector to `~/.local/share/cmux-claude-usage`. Rerun it after
   changing `collector/`, or the automation keeps running the old copy.

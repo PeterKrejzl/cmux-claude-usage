@@ -14,7 +14,7 @@
   "screenshots": ["screenshot.png"],
   "runtime": { "main": "dist/main.js" },
   "implements": {
-    "cmux.section/1": { "export": "renderUsage", "title": "Claude usage", "symbol": "gauge", "options": { "defaultRegion": "top", "showsTitle": false } }
+    "cmux.section/1": { "export": "renderUsage", "title": "Claude usage", "symbol": "gauge", "options": { "defaultRegion": "bottom", "showsTitle": false } }
   },
   "catalog": "catalog.json",
   "cli": { "name": "claude-usage" },
