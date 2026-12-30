@@ -17,7 +17,7 @@ You need macOS, cmux 2.0 or later, and Claude Code signed in with a Claude subsc
 
 ```sh
 cmux apps install github.com/PeterKrejzl/cmux-claude-usage
-git clone --depth 1 --branch 1.0.1 https://github.com/PeterKrejzl/cmux-claude-usage
+git clone --depth 1 --branch 1.0.2 https://github.com/PeterKrejzl/cmux-claude-usage
 cd cmux-claude-usage && ./setup.sh
 ```
 
