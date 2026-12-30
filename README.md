@@ -1,5 +1,7 @@
 # Claude usage for cmux
 
+[![Get it on cmux](https://cmux.com/extensions/badge.svg)](https://cmux.com/extensions/PeterKrejzl/cmux-claude-usage)
+
 ![Three limits in the sidebar: normal, amber and red (sample values)](screenshot.png)
 
 Your Claude plan limits in the cmux sidebar, one compact line each: the 5-hour limit, the weekly

@@ -19,5 +19,5 @@
   "catalog": "catalog.json",
   "cli": { "name": "claude-usage" },
   "scopes": { "storage:local": "Keep the last percentages and reset times when cmux restarts." },
-  "files": ["dist/", "catalog.json", "screenshot.png"]
+  "files": ["dist/", "catalog.json", "screenshot.png", "preview/"]
 }
