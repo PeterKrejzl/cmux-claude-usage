@@ -1,0 +1,25 @@
+# cmux-claude-usage
+
+Claude plan limits in the cmux sidebar. A cmux automation runs `collector/collect.sh`
+every 5 minutes; it parses `claude -p "/usage"` and calls `cmux claude-usage set <json>`.
+
+## Commands
+- Test: `npm test` (node 24+)
+- Build and load into cmux: `cmux ext dev --once --json`. Needs `bun` on PATH;
+  without it, the old `dist/main.js` loads silently.
+
+## Keep true
+- Never read, store or pass on credentials. Only limit names, percentages and reset times
+  reach the extension.
+- `storage:local` stays the only permission. Ask before adding another: users see it at install.
+- Users need nothing beyond macOS, cmux and Claude Code, so the collector uses bash and
+  `osascript`, not node, python or jq.
+- Commit `dist/main.js` with every `src/` change: cmux doesn't build installed extensions.
+- This repo is meant to be public: no personal paths, emails or real `/usage` output in fixtures.
+
+## Learned the hard way
+- `/usage` finds no login unless `USER` is set, and occasionally returns no limits. Hence the retry.
+- `cmux agent accounts --usage` can be stale by 40+ minutes. Don't switch to it.
+- `ProgressView` ignores colour in the sidebar, so the bar is drawn from segments.
+- `setup.sh` copies the collector to `~/.local/share/cmux-claude-usage`. Rerun it after
+  changing `collector/`, or the automation keeps running the old copy.
