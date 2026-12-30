@@ -1,0 +1,23 @@
+{
+  "family": "peterkrejzl.cmux_claude_usage",
+  "operations": [
+    {
+      "name": "peterkrejzl.cmux_claude_usage.set",
+      "owner": "app:peterkrejzl/cmux-claude-usage",
+      "class": "read",
+      "risk": "read",
+      "idempotency": "forbidden",
+      "docs": "Shows a new reading of the Claude plan limits. The collector calls it; it holds no credentials.",
+      "since": "1.0.0",
+      "export": "set",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reading"],
+        "properties": { "reading": { "type": "string", "description": "JSON: {updatedAt, windows: [{id, label, usedPercent, resetsAt}]}, times in ms." } }
+      },
+      "output": { "type": "object", "properties": { "limits": { "type": "integer", "description": "How many limits it now shows." } } },
+      "cli": { "path": "set", "positional": ["reading"] }
+    }
+  ]
+}

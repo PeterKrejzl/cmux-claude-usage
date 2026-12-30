@@ -1,0 +1,23 @@
+{
+  "$schema": "https://cmux.dev/schemas/cmux-app/2.json",
+  "manifestVersion": 2,
+  "id": "peterkrejzl/cmux-claude-usage",
+  "repository": "https://github.com/PeterKrejzl/cmux-claude-usage",
+  "name": "Claude usage",
+  "version": "1.0.0",
+  "description": "Your Claude plan limits in the sidebar, one compact line each: 5-hour, weekly and per model, with the time to reset.",
+  "engines": { "cmux": "^2.0" },
+  "license": "MIT",
+  "publisher": { "name": "Peter Krejzl", "url": "https://github.com/PeterKrejzl" },
+  "categories": ["sidebar", "productivity"],
+  "keywords": ["claude", "usage", "limits"],
+  "screenshots": ["screenshot.png"],
+  "runtime": { "main": "dist/main.js" },
+  "implements": {
+    "cmux.section/1": { "export": "renderUsage", "title": "Claude usage", "symbol": "gauge", "options": { "defaultRegion": "top" } }
+  },
+  "catalog": "catalog.json",
+  "cli": { "name": "claude-usage" },
+  "scopes": { "storage:local": "Keep the last percentages and reset times when cmux restarts." },
+  "files": ["dist/", "catalog.json", "screenshot.png"]
+}

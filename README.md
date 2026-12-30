@@ -1,0 +1,67 @@
+# Claude usage for cmux
+
+![Three limits in the sidebar: normal, amber and red (sample values)](screenshot.png)
+
+Your Claude plan limits in the cmux sidebar, one compact line each: the 5-hour limit, the weekly
+limit and any per-model weekly limit, with the time left until each resets.
+
+- Amber from 75%, red from 90%.
+- Dimmed when the numbers are more than 20 minutes old. Hover to see their age.
+- A dash after a limit has reset, until the next reading.
+
+## Install
+
+You need macOS, cmux 2.0 or later, and Claude Code signed in with a Claude subscription.
+
+```sh
+cmux apps install github.com/PeterKrejzl/cmux-claude-usage
+git clone https://github.com/PeterKrejzl/cmux-claude-usage
+cd cmux-claude-usage && ./setup.sh
+```
+
+Run `setup.sh` in a cmux terminal. cmux extensions are sandboxed and cannot read your usage
+themselves, so the script:
+
+1. copies two small files to `~/.local/share/cmux-claude-usage`;
+2. makes a cmux automation, `cmux-claude-usage`, that runs every 5 minutes;
+3. turns on cmux's background automation runner, if it is off.
+
+If the section does not show at the bottom of the sidebar, place it at the top:
+
+```sh
+cmux apps place 'peterkrejzl/cmux-claude-usage#cmux.section/1' --region top
+```
+
+## Privacy
+
+This project never reads, stores or passes on credentials. The automation runs
+`claude -p "/usage"`, which uses Claude Code's own login and makes no model call, so it does not use
+up your limits. Only the limit names, percentages and reset times go to the extension. Its one
+permission is to store the last reading on your Mac, and it makes no network calls.
+
+## If it stops updating
+
+```sh
+~/.local/share/cmux-claude-usage/collect.sh     # says what is wrong
+cmux automation history cmux-claude-usage       # past runs
+```
+
+The numbers come from text Claude Code prints for people. If an update changes that text, the
+section dims instead of showing wrong numbers; please open an issue with the output of
+`claude -p "/usage"`, leaving out anything private.
+
+## Uninstall
+
+```sh
+./uninstall.sh
+cmux apps remove --app peterkrejzl/cmux-claude-usage
+```
+
+## Develop
+
+```sh
+npm test                 # node 24 or later
+cmux ext dev             # needs bun; rebuilds dist/main.js on every save
+```
+
+Not affiliated with Anthropic or cmux. MIT licence.
