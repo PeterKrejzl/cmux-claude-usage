@@ -1,4 +1,5 @@
 node_modules/
 release/
+docs/security/
 .DS_Store
 *.log
