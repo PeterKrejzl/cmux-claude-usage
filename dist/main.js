@@ -53,6 +53,7 @@
   function command(run) {
     return run;
   }
+  var VERSION = "1.0.2";
   var MINUTE = 60000;
   var HOUR = 60 * MINUTE;
   var STALE_AFTER = 20 * MINUTE;
@@ -99,6 +100,7 @@
   }
   var isStale = (reading, now) => now - reading.updatedAt > STALE_AFTER;
   var ageText = (reading, now) => `Updated ${shortTime(now - reading.updatedAt)} ago`;
+  var tooltip = (reading, now) => `${reading ? ageText(reading, now) : "No reading yet"} · v${VERSION}`;
   function rows(reading, now) {
     return reading.windows.map(({ id, label, usedPercent, resetsAt }) => {
       if (resetsAt !== null && resetsAt <= now)
@@ -147,10 +149,7 @@
     ]).opacity(() => {
       const r = reading();
       return r && isStale(r, now()) ? 0.45 : 1;
-    }).help(() => {
-      const r = reading();
-      return r ? ageText(r, now()) : "No reading yet";
-    });
+    }).help(() => tooltip(reading(), now()));
   });
   var set = command(async (args) => {
     const next = parseReading(args.reading, Date.now());

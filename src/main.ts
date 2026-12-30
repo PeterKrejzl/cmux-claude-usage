@@ -1,7 +1,7 @@
 // Claude usage: your plan limits in the sidebar, one line each. It reads nothing itself: the
 // collector (see setup.sh) runs `cmux claude-usage set JSON` with percentages and reset times.
 import { cmux, command, ForEach, HStack, Rectangle, section, signal, Text, VStack } from "cmux-extension-sdk"
-import { ageText, checkReading, filledSegments, isStale, parseReading, type Reading, rows, SEGMENTS, type UsageRow } from "./model.ts"
+import { checkReading, filledSegments, isStale, parseReading, type Reading, rows, SEGMENTS, tooltip, type UsageRow } from "./model.ts"
 
 const KEY = "reading"
 const [reading, setReading] = signal<Reading | null>(null)
@@ -50,10 +50,7 @@ export const renderUsage = section(() => {
       const r = reading()
       return r && isStale(r, now()) ? 0.45 : 1
     })
-    .help(() => {
-      const r = reading()
-      return r ? ageText(r, now()) : "No reading yet"
-    })
+    .help(() => tooltip(reading(), now()))
 })
 
 /** `cmux claude-usage set JSON`. A bad reading is refused and the last good one stays. */

@@ -5,6 +5,9 @@ export type Reading = { updatedAt: number; windows: UsageWindow[] }
 export type Tone = "normal" | "warning" | "danger"
 export type UsageRow = { id: string; label: string; fraction: number; percent: string; reset: string; tone: Tone }
 
+/** The release this is, for the tooltip. A test keeps it equal to the manifest. */
+export const VERSION = "1.0.2"
+
 const MINUTE = 60_000
 const HOUR = 60 * MINUTE
 const STALE_AFTER = 20 * MINUTE
@@ -52,6 +55,9 @@ export function shortTime(ms: number): string {
 export const isStale = (reading: Reading, now: number): boolean => now - reading.updatedAt > STALE_AFTER
 
 export const ageText = (reading: Reading, now: number): string => `Updated ${shortTime(now - reading.updatedAt)} ago`
+
+export const tooltip = (reading: Reading | null, now: number): string =>
+  `${reading ? ageText(reading, now) : "No reading yet"} · v${VERSION}`
 
 export function rows(reading: Reading, now: number): UsageRow[] {
   return reading.windows.map(({ id, label, usedPercent, resetsAt }) => {

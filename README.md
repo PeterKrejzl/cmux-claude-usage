@@ -8,7 +8,7 @@ Your Claude plan limits in the cmux sidebar, one compact line each: the 5-hour l
 limit and any per-model weekly limit, with the time left until each resets.
 
 - Amber from 75%, red from 90%.
-- Dimmed when the numbers are more than 20 minutes old. Hover to see their age.
+- Dimmed when the numbers are more than 20 minutes old. Hover to see their age and the version.
 - A dash after a limit has reset, until the next reading.
 
 ## Install
